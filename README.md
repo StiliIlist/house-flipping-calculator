@@ -23,3 +23,6 @@ Test zero investment, negative profit, cost overruns, holding-period increases, 
 
 ## Corrected break-even calculation
 Break-even sale price = (investment + fixed selling costs) / (1 − commission rate). Previously the model used selling costs calculated from the assumed sale price, which could misstate break-even. For $250,000 investment, $5,000 fixed selling costs and 6% commission, break-even is $271,276.60. Independent arithmetic yields zero profit at this price before rounding. A commission of 100% or more has no supported finite break-even and displays N/A. Browser execution and other input validation remain pending.
+
+## Continuous improvement history
+[Improvement log](IMPROVEMENT_LOG.md) — dated changes, scoped QA evidence, unresolved defects and next actions.
