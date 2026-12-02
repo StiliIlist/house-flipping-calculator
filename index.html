@@ -529,7 +529,7 @@
                 const totalProfit = netProceeds - totalInvestment;
                 const roi = totalInvestment > 0 ? (totalProfit / totalInvestment) * 100 : 0;
                 const profitPerMonth = monthsToComplete > 0 ? totalProfit / monthsToComplete : 0;
-                const breakEven = totalInvestment + sellingTotal;
+                const breakEven = sellingCommission < 100 ? (totalInvestment + sellingClosingCosts + stagingCosts) / (1 - sellingCommission / 100) : NaN;
 
                 // Update display elements (check if they exist before updating)
                 const elements = {
@@ -548,7 +548,7 @@
                 for (const [id, value] of Object.entries(elements)) {
                     const element = document.getElementById(id);
                     if (element) {
-                        element.textContent = formatCurrency(value);
+                        element.textContent = Number.isFinite(value) ? formatCurrency(value) : 'N/A';
                     }
                 }
 
