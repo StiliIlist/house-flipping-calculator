@@ -20,3 +20,6 @@ Illustrative decision support only. Calculations, taxes, financing, transaction 
 Example: $200,000 acquisition, $40,000 renovation, $10,000 carrying, $290,000 sale and $15,000 selling costs → investment $250,000, net proceeds $275,000, profit $25,000, ROI 10%. These are hypothetical numbers, not a tested application run or investment outcome.
 
 Test zero investment, negative profit, cost overruns, holding-period increases, decimal rounding and input validation. Verify whether all relevant financing, tax and sale costs are represented before relying on results. ROI here is simple project return, not annualized or cash-on-cash return.
+
+## Corrected break-even calculation
+Break-even sale price = (investment + fixed selling costs) / (1 − commission rate). Previously the model used selling costs calculated from the assumed sale price, which could misstate break-even. For $250,000 investment, $5,000 fixed selling costs and 6% commission, break-even is $271,276.60. Independent arithmetic yields zero profit at this price before rounding. A commission of 100% or more has no supported finite break-even and displays N/A. Browser execution and other input validation remain pending.
