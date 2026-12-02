@@ -1,0 +1,21 @@
+import { chromium } from 'playwright';
+import {createServer} from 'node:http';
+import {readFile} from 'node:fs/promises';
+import {resolve,extname} from 'node:path';
+const root=process.cwd();
+const server=createServer(async(req,res)=>{try{const path=resolve(root,'.'+new URL(req.url,'http://localhost').pathname);if(!path.startsWith(root+'/')&&path!==root){res.writeHead(403).end();return}const p=path===root?resolve(root,'index.html'):path;const data=await readFile(p);res.setHeader('Content-Type',({'.html':'text/html','.js':'text/javascript','.css':'text/css'})[extname(p)]||'application/octet-stream');res.end(data)}catch{res.writeHead(404).end()}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const browser=await chromium.launch({headless:true,args:['--no-sandbox']});
+const page=await browser.newPage({acceptDownloads:true});
+const errors=[];page.on('pageerror',e=>errors.push(String(e)));page.on('dialog',d=>d.accept());
+const check=(ok,msg)=>{if(!ok)throw Error(msg);console.log('PASS',msg)};
+try{await page.goto('http://127.0.0.1:'+server.address().port+'/');
+const inputs={purchasePrice:200000,closingCosts:0,inspectionCosts:0,realtorCommission:0,kitchenBath:40000,flooring:0,painting:0,roofHVAC:0,otherReno:0,contingency:0,monthsToComplete:10,interestRate:0,loanAmount:0,monthlyInsurance:0,monthlyTaxes:0,monthlyUtilities:1000,salePrice:290000,sellingCommission:6,sellingClosingCosts:5000,stagingCosts:0};
+await page.evaluate(values=>{for(const [id,v] of Object.entries(values))document.getElementById(id).value=v;calculateAll()},inputs);
+const number=async id=>Number((await page.locator('#'+id).innerText()).replace(/[^0-9.-]/g,''));
+check(Math.abs(await number('totalInvestment')-250000)<1,'investment');
+check(Math.abs(await number('breakEven')-271276.60)<1,'break-even');
+await page.evaluate(()=>{document.getElementById('salePrice').value=271276.59574468085;calculateAll()});
+check(Math.abs(await number('totalProfit'))<1,'zero profit at break-even');
+check(errors.length===0,'no uncaught page errors: '+errors.join('; '));
+}finally{await browser.close();server.close()}
