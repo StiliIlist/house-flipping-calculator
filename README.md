@@ -6,6 +6,17 @@ A browser-based calculator organized around purchase and acquisition, renovation
 
 [View application source](index.html). Open a local copy and test with hypothetical inputs.
 
+## Management case brief
+**Situation / task:** Estimate project economics and the break-even exit price.
+
+**Analysis / solution:** Acquisition, renovation, carrying and selling cost scenario model.
+
+**Recommendation / illustrative result:** $250,000 investment plus $5,000 fixed selling cost at 6% commission requires $271,276.60 exit.
+
+**Validation and lessons:** Browser smoke passed previously; no appraisal or financing recommendation.
+
+[Continuous improvement history](IMPROVEMENT_LOG.md)
+
 ## Limitations
 Illustrative decision support only. Calculations, taxes, financing, transaction costs and sensitivity to assumptions require independent verification. Not a valuation, investment recommendation or guarantee of profit.
 
